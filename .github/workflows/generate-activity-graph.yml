@@ -14,34 +14,25 @@ jobs:
 
     steps:
       - name: Generate activity graph
-        uses: maurodesouza/github-readme-activity-graph-action@v1
-        with:
-          username: joaoaldet
-          options: theme=tokyo-night&hide_border=true
-          output_path: dist/activity-graph.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Fix permissions
-        run: sudo chown -R $(whoami) dist
+        run: |
+          mkdir -p dist
+          curl -fsSL --retry 3 --retry-delay 5 \
+            "https://github-readme-activity-graph.vercel.app/graph?username=joaoaldet&theme=tokyo-night&hide_border=true" \
+            -o dist/activity-graph.svg
+          grep -q "<svg" dist/activity-graph.svg
 
       - name: Publish to output branch
         run: |
           cd dist
           mkdir -p /tmp/generated
           mv *.svg /tmp/generated/
-
           git init
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/joaoaldet/joaoaldet.git
-
-          # traz o conteúdo atual da branch output (se existir) para não apagar
-          # arquivos gerados por outros workflows (ex: a snake)
           git fetch origin output --depth=1 || true
           git checkout -B output origin/output || git checkout -B output
-
           cp /tmp/generated/*.svg .
-
           git add .
           git commit -m "Update activity graph" || echo "Nada para commitar"
           git push -f origin output
