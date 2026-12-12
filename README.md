@@ -98,22 +98,6 @@ A web-based academic dashboard built with native HTML, CSS, and JavaScript, usin
 
 ---
 
-### ⚙️ [CI/CD Pipeline Simulator](https://github.com/joaoaldet/ci-cd-pipeline-simulator)
-
-A Java project simulating a software delivery pipeline, applying object-oriented programming, interfaces, inheritance, polymorphism, exception handling, file manipulation, and multithreading.
-
-**Technologies:** Java • OOP • CI/CD • Multithreading
-
----
-
-### 💻 [Computer Sales System](https://github.com/joaoaldet/computer-sales-system)
-
-A Java console application developed to practice object-oriented programming concepts through a computer sales management system.
-
-**Technologies:** Java • OOP
-
----
-
 ## 🔥 Contribution Streak
 
 <div align="center">
