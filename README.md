@@ -61,23 +61,32 @@ Outside of technology, I enjoy **playing chess** and creating **pixel art for ga
 
 Currently, I am expanding my knowledge in:
 
-* ☕ Java
-* 🟨 JavaScript
-* 🗄️ SQL
-* 🧩 Software Engineering
-* 🔀 Git and GitHub
+- 🐘 PHP
+- 🐳 Docker
+- 🔧 Jenkins
+- 🗄️ MySQL
+- 🎨 OpenGL
+- 📐 UML
 
 ---
 
 ## 🚀 Projects
 
-Here are some of the projects I have developed throughout my degree and personal studies:
+Here are some of the projects I have worked on throughout my degree and personal studies:
 
-### ⚙️ [CI/CD Pipeline Simulator](https://github.com/joaoaldet/ci-cd-pipeline-simulator)
+### ⚙️ [Taverna Sorte Backend](https://github.com/C14-Inatel-2026-2/taverna-sorte-backend)
 
-A Java project simulating a software delivery pipeline, applying object-oriented programming, interfaces, inheritance, polymorphism, exception handling, file manipulation, and multithreading.
+Backend for a medieval-themed game, providing a REST API for player features, inventory, shop, and minigames.
 
-**Technologies:** Java • OOP • CI/CD • Multithreading
+**Technologies:** Java • Spring Boot • MySQL • REST API • Docker • Jenkins
+
+---
+
+### 📚 [Library Management System](https://github.com/joaoaldet/library-management-system)
+
+A Java application integrated with MySQL for library management, featuring book, user, loan, and fine operations.
+
+**Technologies:** Java • MySQL • JDBC • Maven • SQL
 
 ---
 
@@ -89,19 +98,11 @@ A web-based academic dashboard built with native HTML, CSS, and JavaScript, usin
 
 ---
 
-### 📊 [Data Science](https://github.com/joaoaldet/data-science)
+### ⚙️ [CI/CD Pipeline Simulator](https://github.com/joaoaldet/ci-cd-pipeline-simulator)
 
-Jupyter notebooks containing exercises and practical activities covering fundamental concepts and techniques in data science.
+A Java project simulating a software delivery pipeline, applying object-oriented programming, interfaces, inheritance, polymorphism, exception handling, file manipulation, and multithreading.
 
-**Technologies:** Python • NumPy • Pandas • Jupyter
-
----
-
-### 🔀 [Programming Paradigms](https://github.com/joaoaldet/programming-paradigms)
-
-Exercises exploring different programming languages and programming paradigms through practical implementations.
-
-**Technologies:** Java • C++ • Python • JavaScript
+**Technologies:** Java • OOP • CI/CD • Multithreading
 
 ---
 
