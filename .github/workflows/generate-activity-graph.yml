@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: output-branch-publish
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -26,13 +30,19 @@ jobs:
 
       - name: Publish to output branch
         run: |
-          cd dist
-          git init
+          mkdir -p /tmp/generated
+          cp dist/activity-graph.svg /tmp/generated/
+
+          cd /tmp
+          git clone --depth=1 --branch output \
+            https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/joaoaldet/joaoaldet.git output-repo
+
+          cd output-repo
+          cp /tmp/generated/activity-graph.svg .
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/joaoaldet/joaoaldet.git
-          git fetch origin output --depth=1 || true
-          git checkout -B output origin/output || git checkout -B output
+
           git add activity-graph.svg
           git commit -m "Update activity graph" || echo "Nada para commitar"
-          git push -f origin output
+          git push origin output
