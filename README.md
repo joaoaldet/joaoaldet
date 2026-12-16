@@ -20,19 +20,43 @@ I enjoy turning concepts into working projects, exploring different areas of sof
 
 ## Technologies
 
-**Languages**
+<div align="center">
 
-<img src="https://skillicons.dev/icons?i=java,cpp,python,javascript" />
+### Programming Languages
 
-**Backend, Web & Databases**
+<img src="https://skillicons.dev/icons?i=java" alt="Java" />
+<img src="https://skillicons.dev/icons?i=cpp" alt="C++" />
+<img src="https://skillicons.dev/icons?i=python" alt="Python" />
+<img src="https://skillicons.dev/icons?i=javascript" alt="JavaScript" />
 
-<img src="https://skillicons.dev/icons?i=spring,html,css,mysql" />
+<br/><br/>
 
-**DevOps & Development Tools**
+### Backend, Web & Databases
 
-<img src="https://skillicons.dev/icons?i=docker,jenkins,git,github,vscode,idea,pycharm" />
+<img src="https://skillicons.dev/icons?i=spring" alt="Spring" />
+<img src="https://skillicons.dev/icons?i=html" alt="HTML" />
+<img src="https://skillicons.dev/icons?i=css" alt="CSS" />
+<img src="https://skillicons.dev/icons?i=mysql" alt="MySQL" />
 
-Additional experience: **JDBC, REST APIs, JSON, Web Components, Shadow DOM, NumPy, Pandas, Jupyter Notebook, and Google Colab.**
+<br/><br/>
+
+### DevOps & Development Tools
+
+<img src="https://skillicons.dev/icons?i=docker" alt="Docker" />
+<img src="https://skillicons.dev/icons?i=jenkins" alt="Jenkins" />
+<img src="https://skillicons.dev/icons?i=git" alt="Git" />
+<img src="https://skillicons.dev/icons?i=github" alt="GitHub" />
+<img src="https://skillicons.dev/icons?i=vscode" alt="Visual Studio Code" />
+<img src="https://skillicons.dev/icons?i=idea" alt="IntelliJ IDEA" />
+<img src="https://skillicons.dev/icons?i=pycharm" alt="PyCharm" />
+
+<br/><br/>
+
+**Additional experience**
+
+JDBC · REST APIs · JSON · Web Components · Shadow DOM · NumPy · Pandas · Jupyter Notebook · Google Colab
+
+</div>
 
 ---
 
@@ -88,6 +112,8 @@ A web dashboard for organizing academic information, including class schedules, 
 
 </div>
 
+---
+
 ### Contribution Snake
 
 <div align="center">
@@ -95,6 +121,8 @@ A web dashboard for organizing academic information, including class schedules, 
 ![Contribution Snake](https://raw.githubusercontent.com/joaoaldet/joaoaldet/output/github-contribution-grid-snake-dark.svg)
 
 </div>
+
+---
 
 ### Activity Graph
 
