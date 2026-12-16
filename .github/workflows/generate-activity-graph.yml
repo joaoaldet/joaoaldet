@@ -1,3 +1,4 @@
+
 name: Generate Activity Graph
 
 on:
@@ -13,26 +14,25 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Generate activity graph
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: joaoaldet
         run: |
-          mkdir -p dist
-          curl -fsSL --retry 3 --retry-delay 5 \
-            "https://github-readme-activity-graph.vercel.app/graph?username=joaoaldet&theme=tokyo-night&hide_border=true" \
-            -o dist/activity-graph.svg
-          grep -q "<svg" dist/activity-graph.svg
+          python .github/scripts/generate_activity_graph.py
 
       - name: Publish to output branch
         run: |
           cd dist
-          mkdir -p /tmp/generated
-          mv *.svg /tmp/generated/
           git init
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/joaoaldet/joaoaldet.git
           git fetch origin output --depth=1 || true
           git checkout -B output origin/output || git checkout -B output
-          cp /tmp/generated/*.svg .
-          git add .
+          git add activity-graph.svg
           git commit -m "Update activity graph" || echo "Nada para commitar"
           git push -f origin output
