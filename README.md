@@ -27,21 +27,23 @@ Outside of technology, I enjoy **playing chess** and creating **pixel art for ga
 ## Technologies
 
 ### Programming Languages
-
+<p>
 <img src="https://skillicons.dev/icons?i=java" alt="Java" />
 <img src="https://skillicons.dev/icons?i=cpp" alt="C++" />
 <img src="https://skillicons.dev/icons?i=python" alt="Python" />
 <img src="https://skillicons.dev/icons?i=javascript" alt="JavaScript" />
+</p>
 
 ### Backend, Web & Databases
-
+<p>
 <img src="https://skillicons.dev/icons?i=spring" alt="Spring" />
 <img src="https://skillicons.dev/icons?i=html" alt="HTML" />
 <img src="https://skillicons.dev/icons?i=css" alt="CSS" />
 <img src="https://skillicons.dev/icons?i=mysql" alt="MySQL" />
+</p>
 
 ### DevOps & Development Tools
-
+<p>
 <img src="https://skillicons.dev/icons?i=docker" alt="Docker" />
 <img src="https://skillicons.dev/icons?i=jenkins" alt="Jenkins" />
 <img src="https://skillicons.dev/icons?i=git" alt="Git" />
@@ -49,6 +51,7 @@ Outside of technology, I enjoy **playing chess** and creating **pixel art for ga
 <img src="https://skillicons.dev/icons?i=vscode" alt="Visual Studio Code" />
 <img src="https://skillicons.dev/icons?i=idea" alt="IntelliJ IDEA" />
 <img src="https://skillicons.dev/icons?i=pycharm" alt="PyCharm" />
+</p>
 
 **Additional experience**
 
