@@ -1,3 +1,5 @@
+<div align="center">
+
 # Hi, I'm João Vitor!
 
 **Software Engineering · 6th Semester · Inatel**
@@ -5,6 +7,8 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joao-aldet)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:joaovitorsaldet@gmail.com)
 [![CV](https://img.shields.io/badge/CV-4285F4?style=flat&logo=googledocs&logoColor=white)](https://docs.google.com/document/d/10lXYiVuqa8y9I4t7dwK28oHHC0eucBgw/edit?usp=sharing&ouid=102082283056022246434&rtpof=true&sd=true)
+
+</div>
 
 ---
 
@@ -15,6 +19,8 @@ I am a Software Engineering student at **Inatel**, interested in building softwa
 My coursework and projects have given me practical experience with **Java, C++, Python, JavaScript, and SQL**, covering backend development, object-oriented programming, web technologies, relational databases, and data analysis.
 
 I enjoy turning concepts into working projects, exploring different areas of software engineering, and continuously improving through hands-on development.
+
+Outside of technology, I enjoy **playing chess** and creating **pixel art for games**.
 
 ---
 
@@ -60,7 +66,7 @@ JDBC · REST APIs · JSON · Web Components · Shadow DOM · NumPy · Pandas · 
 
 ---
 
-## Selected Projects
+## Projects
 
 ### [Taverna Sorte — Backend](https://github.com/C14-Inatel-2026-2/taverna-sorte-backend)
 
@@ -90,7 +96,7 @@ Java console application connected to MySQL, developed to practice relational da
 
 ### [Academic Dashboard](https://github.com/joaoaldet/academic-dashboard)
 
-**Personal project · Frontend Development**
+**Academic project · Frontend Development**
 
 A web dashboard for organizing academic information, including class schedules, exams, attendance, and grades.
 
@@ -102,29 +108,27 @@ A web dashboard for organizing academic information, including class schedules, 
 
 ---
 
-## GitHub Activity
-
-### Contribution Streak
+## Contribution Streak
 
 <div align="center">
 
-![GitHub Streak](https://streak-stats.demolab.com/?user=joaoaldet&theme=tokyonight&hide_border=true)
+![GitHub Streak](https://streak-stats.demolab.com/?user=joaoaldet\&theme=tokyonight\&hide_border=true)
 
 </div>
 
 ---
 
-### Contribution Snake
+## My Contributions
 
 <div align="center">
 
-![Contribution Snake](https://raw.githubusercontent.com/joaoaldet/joaoaldet/output/github-contribution-grid-snake-dark.svg)
+![Snake animation](https://raw.githubusercontent.com/joaoaldet/joaoaldet/output/github-contribution-grid-snake-dark.svg)
 
 </div>
 
 ---
 
-### Activity Graph
+## Activity
 
 <div align="center">
 
