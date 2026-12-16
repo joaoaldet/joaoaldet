@@ -122,7 +122,7 @@ A web-based academic dashboard built with native HTML, CSS, and JavaScript, usin
 
 <div align="center">
 
-![João's Activity Graph](https://raw.githubusercontent.com/joaoaldet/joaoaldet/output/activity-graph.svg)
+[![João's Activity Graph](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=joaoaldet&theme=tokyo-night)](https://github.com/ashutosh00710/github-readme-activity-graph)
 
 </div>
 
