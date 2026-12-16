@@ -2,32 +2,30 @@
 import json
 import os
 import sys
-import urllib.error
 import urllib.request
-from datetime import date, datetime
+import urllib.error
+from datetime import date, timedelta
 from xml.sax.saxutils import escape
-
 
 USERNAME = os.getenv("USERNAME", "joaoaldet")
 TOKEN = os.getenv("GITHUB_TOKEN")
 
-OUTPUT_DIR = "dist"
-OUTPUT_FILE = os.path.join(OUTPUT_DIR, "activity-graph.svg")
+OUTPUT = "dist/activity-graph.svg"
 
+# Dimensões e tema Tokyo Night
 WIDTH = 900
 HEIGHT = 300
 
-COLORS = {
-    "background": "#1a1b27",
-    "text": "#c0caf5",
-    "muted": "#565f89",
-    "line": "#7aa2f7",
-    "fill": "#7aa2f7",
-    "grid": "#292e42",
-}
+BG = "#1a1b27"
+TEXT = "#a9b1d6"
+TITLE = "#c0caf5"
+GRID = "#292e42"
+LINE = "#70a5fd"
+POINT = "#bf91f3"
+BORDER = "#292e42"
 
 
-def get_contributions():
+def fetch_contributions():
     if not TOKEN:
         raise RuntimeError("GITHUB_TOKEN não foi definido.")
 
@@ -38,8 +36,8 @@ def get_contributions():
           contributionCalendar {
             totalContributions
             weeks {
-              firstDay
               contributionDays {
+                date
                 contributionCount
               }
             }
@@ -51,7 +49,7 @@ def get_contributions():
 
     payload = {
         "query": query,
-        "variables": {"login": USERNAME},
+        "variables": {"login": USERNAME}
     }
 
     request = urllib.request.Request(
@@ -60,9 +58,9 @@ def get_contributions():
         headers={
             "Authorization": f"Bearer {TOKEN}",
             "Content-Type": "application/json",
-            "User-Agent": "activity-graph-generator",
+            "User-Agent": "activity-graph-generator"
         },
-        method="POST",
+        method="POST"
     )
 
     try:
@@ -71,140 +69,198 @@ def get_contributions():
     except urllib.error.HTTPError as error:
         details = error.read().decode("utf-8", errors="replace")
         raise RuntimeError(
-            f"Erro na API do GitHub ({error.code}): {details}"
+            f"GitHub API retornou HTTP {error.code}: {details}"
         ) from error
 
-    if "errors" in result:
+    if result.get("errors"):
         raise RuntimeError(
-            "Erro GraphQL: " + json.dumps(result["errors"], ensure_ascii=False)
+            "Erro GraphQL: " +
+            json.dumps(result["errors"], ensure_ascii=False)
         )
 
     user = result.get("data", {}).get("user")
+
     if not user:
-        raise RuntimeError(f"Usuário GitHub não encontrado: {USERNAME}")
+        raise RuntimeError(f"Usuário não encontrado: {USERNAME}")
 
     calendar = user["contributionsCollection"]["contributionCalendar"]
 
-    return calendar
+    daily_data = {}
+
+    for week in calendar["weeks"]:
+        for day in week["contributionDays"]:
+            daily_data[date.fromisoformat(day["date"])] = (
+                day["contributionCount"]
+            )
+
+    return daily_data
 
 
-def generate_svg(calendar):
-    weeks = calendar["weeks"]
-    total = calendar["totalContributions"]
+def smooth_path(points):
+    """Cria uma curva suave entre os pontos diários."""
+    if len(points) < 2:
+        return ""
 
-    values = [
-        day["contributionCount"]
-        for week in weeks
-        for day in week["contributionDays"]
+    path = f"M {points[0][0]:.2f},{points[0][1]:.2f}"
+
+    for index in range(len(points) - 1):
+        x1, y1 = points[index]
+        x2, y2 = points[index + 1]
+
+        middle_x = (x1 + x2) / 2
+
+        path += (
+            f" C {middle_x:.2f},{y1:.2f}"
+            f" {middle_x:.2f},{y2:.2f}"
+            f" {x2:.2f},{y2:.2f}"
+        )
+
+    return path
+
+
+def generate_svg(daily_data):
+    today = date.today()
+
+    # Últimos 31 dias, incluindo hoje
+    dates = [
+        today - timedelta(days=30 - index)
+        for index in range(31)
     ]
 
-    if not values:
-        raise RuntimeError("A API não retornou dias de contribuição.")
+    values = [
+        daily_data.get(day, 0)
+        for day in dates
+    ]
 
-    max_value = max(values) or 1
-    best_week = max(
-        sum(day["contributionCount"] for day in week["contributionDays"])
-        for week in weeks
-    )
+    total = sum(values)
+    maximum = max(values) if values else 0
 
-    left = 55
+    # Área reservada para os eixos e o gráfico
+    left = 65
     right = 25
-    top = 75
+    top = 65
     bottom = 55
 
     chart_width = WIDTH - left - right
     chart_height = HEIGHT - top - bottom
 
-    x_step = chart_width / max(len(values) - 1, 1)
+    # Escala vertical
+    y_max = max(4, ((maximum + 3) // 4) * 4)
 
-    points = []
+    def x_position(index):
+        return left + (index / 30) * chart_width
 
-    for index, value in enumerate(values):
-        x = left + index * x_step
-        y = top + chart_height - (value / max_value) * chart_height
-        points.append((x, y))
+    def y_position(value):
+        return top + chart_height - (
+            value / y_max
+        ) * chart_height
 
-    line_path = "M " + " L ".join(
-        f"{x:.2f},{y:.2f}" for x, y in points
-    )
+    points = [
+        (x_position(i), y_position(value))
+        for i, value in enumerate(values)
+    ]
 
-    area_path = (
-        line_path
-        + f" L {points[-1][0]:.2f},{top + chart_height}"
-        + f" L {points[0][0]:.2f},{top + chart_height} Z"
-    )
+    line_path = smooth_path(points)
 
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" '
         f'width="{WIDTH}" height="{HEIGHT}" '
         f'viewBox="0 0 {WIDTH} {HEIGHT}">',
-        "<defs>",
+
         """
-        <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#7aa2f7" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#7aa2f7" stop-opacity="0.01"/>
-        </linearGradient>
+        <defs>
+          <clipPath id="chartClip">
+            <rect x="65" y="65" width="810" height="180"/>
+          </clipPath>
+        </defs>
         """,
-        "</defs>",
-        f'<rect width="{WIDTH}" height="{HEIGHT}" rx="12" fill="{COLORS["background"]}"/>',
-        f'<text x="{left}" y="35" fill="{COLORS["text"]}" '
-        'font-family="Segoe UI, Arial" font-size="17" font-weight="600">'
-        "Contribution Activity</text>",
-        f'<text x="{WIDTH - right}" y="35" text-anchor="end" '
-        f'fill="{COLORS["muted"]}" font-family="Segoe UI, Arial" font-size="12">'
-        f'{total:,} contributions in the last year</text>',
+
+        f'<rect width="{WIDTH}" height="{HEIGHT}" '
+        f'rx="6" fill="{BG}"/>',
+
+        # Título
+        f'<text x="{WIDTH / 2}" y="31" '
+        f'text-anchor="middle" '
+        f'font-family="Arial, sans-serif" '
+        f'font-size="18" font-weight="600" '
+        f'fill="{TITLE}">'
+        f"{escape(USERNAME)}'s Activity Graph</text>",
+
+        # Total de contribuições
+        f'<text x="{WIDTH / 2}" y="49" '
+        f'text-anchor="middle" '
+        f'font-family="Arial, sans-serif" '
+        f'font-size="10" fill="{TEXT}">'
+        f'{total} contributions in the last 31 days</text>',
     ]
 
-    # Linhas horizontais de referência
-    for fraction in (0, 0.25, 0.5, 0.75, 1):
-        y = top + chart_height * fraction
+    # Linhas horizontais e valores do eixo Y
+    for tick in range(5):
+        value = y_max * tick / 4
+        y = y_position(value)
 
         svg.append(
             f'<line x1="{left}" y1="{y:.2f}" '
             f'x2="{WIDTH - right}" y2="{y:.2f}" '
-            f'stroke="{COLORS["grid"]}" stroke-width="1"/>'
+            f'stroke="{GRID}" stroke-width="1"/>'
         )
 
-    # Área e linha do gráfico
-    svg.append(f'<path d="{area_path}" fill="url(#area)"/>')
+        svg.append(
+            f'<text x="{left - 12}" y="{y + 4:.2f}" '
+            f'text-anchor="end" '
+            f'font-family="Arial, sans-serif" '
+            f'font-size="10" fill="{TEXT}">'
+            f'{int(value)}</text>'
+        )
+
+    # Linha vertical de referência no início
+    svg.append(
+        f'<line x1="{left}" y1="{top}" '
+        f'x2="{left}" y2="{top + chart_height}" '
+        f'stroke="{GRID}" stroke-width="1"/>'
+    )
+
+    # Linha diária
+    svg.append('<g clip-path="url(#chartClip)">')
 
     svg.append(
         f'<path d="{line_path}" fill="none" '
-        f'stroke="{COLORS["line"]}" stroke-width="2.5" '
-        'stroke-linecap="round" stroke-linejoin="round"/>'
+        f'stroke="{LINE}" stroke-width="2.5" '
+        f'stroke-linecap="round" '
+        f'stroke-linejoin="round"/>'
     )
 
-    # Ponto final
-    last_x, last_y = points[-1]
+    # Pontos de cada dia
+    for index, (x, y) in enumerate(points):
+        value = values[index]
+
+        svg.append(
+            f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3" '
+            f'fill="{POINT}" stroke="{BG}" stroke-width="1"/>'
+        )
+
+    svg.append("</g>")
+
+    # Datas no eixo X: marcações espaçadas ao longo dos 31 dias
+    label_indexes = [0, 5, 10, 15, 20, 25, 30]
+
+    for index in label_indexes:
+        x = x_position(index)
+        label = dates[index].strftime("%b %d")
+
+        svg.append(
+            f'<text x="{x:.2f}" y="{HEIGHT - 25}" '
+            f'text-anchor="middle" '
+            f'font-family="Arial, sans-serif" '
+            f'font-size="10" fill="{TEXT}">'
+            f'{label}</text>'
+        )
+
+    # Borda discreta
     svg.append(
-        f'<circle cx="{last_x:.2f}" cy="{last_y:.2f}" r="4" '
-        f'fill="{COLORS["line"]}"/>'
-    )
-
-    # Meses
-    first_date = date.fromisoformat(weeks[0]["firstDay"])
-
-    for index, week in enumerate(weeks):
-        week_date = date.fromisoformat(week["firstDay"])
-
-        if index == 0 or week_date.month != date.fromisoformat(
-            weeks[index - 1]["firstDay"]
-        ).month:
-            x = left + index * 7 * x_step
-
-            svg.append(
-                f'<text x="{x:.2f}" y="{HEIGHT - 25}" '
-                f'fill="{COLORS["muted"]}" '
-                'font-family="Segoe UI, Arial" font-size="10">'
-                f'{escape(week_date.strftime("%b"))}</text>'
-            )
-
-    # Estatísticas
-    svg.append(
-        f'<text x="{left}" y="{HEIGHT - 7}" '
-        f'fill="{COLORS["text"]}" '
-        'font-family="Segoe UI, Arial" font-size="11">'
-        f'Best week: {best_week} contributions</text>'
+        f'<rect x="0.5" y="0.5" width="{WIDTH - 1}" '
+        f'height="{HEIGHT - 1}" rx="6" '
+        f'fill="none" stroke="{BORDER}" stroke-width="1"/>'
     )
 
     svg.append("</svg>")
@@ -213,18 +269,19 @@ def generate_svg(calendar):
 
 
 def main():
-    print(f"Buscando contribuições de {USERNAME}...")
+    print(f"Buscando atividade diária de {USERNAME}...")
 
-    calendar = get_contributions()
-    svg = generate_svg(calendar)
+    daily_data = fetch_contributions()
+    svg = generate_svg(daily_data)
 
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    os.makedirs("dist", exist_ok=True)
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as file:
+    with open(OUTPUT, "w", encoding="utf-8") as file:
         file.write(svg)
 
-    print(f"Gráfico gerado: {OUTPUT_FILE}")
-    print(f"Total de contribuições: {calendar['totalContributions']}")
+    print(f"Gráfico gerado: {OUTPUT}")
+    print("Período: últimos 31 dias.")
+    print("Dados organizados por dia.")
 
 
 if __name__ == "__main__":
