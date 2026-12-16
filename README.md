@@ -1,8 +1,9 @@
-<div align="center">
+ <div align="center">
 
-# Hi, I'm João Vitor!
+# João Vitor Aldet
 
-**Software Engineering · 6th Semester · Inatel**
+**Software Engineering Student at Inatel**  
+6th Semester · Brazil
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joao-aldet)
 [![Email](https://img.shields.io/badge/Email-EA4335?style=flat&logo=gmail&logoColor=white)](mailto:joaovitorsaldet@gmail.com)
@@ -12,120 +13,90 @@
 
 ---
 
-## 🧑🏻‍💻 About Me
+## About
 
-I am a **Software Engineering student at Inatel**, interested in technology, software development, programming languages, and system design.
+I am a Software Engineering student at **Inatel**, interested in building software and understanding how systems are designed and developed.
 
-Throughout my degree, I have explored **object-oriented programming, software architecture, web development, databases, computer networks, and data science**, with experience in **Java, C++, Python, JavaScript, and SQL**.
+My coursework and projects have given me practical experience with **Java, C++, Python, JavaScript, and SQL**, covering backend development, object-oriented programming, web technologies, relational databases, and data analysis.
 
-I also have an interest in **entrepreneurship** and enjoy learning beyond the classroom through courses and practical projects.
-
-Outside of technology, I enjoy **playing chess** and creating **pixel art for games**.
+I enjoy turning concepts into working projects, exploring different areas of software engineering, and continuously improving through hands-on development.
 
 ---
 
-## 🛠️ Technologies
-
-### 💻 Programming Languages
-
-![Java](https://skillicons.dev/icons?i=java)
-![C++](https://skillicons.dev/icons?i=cpp)
-![Python](https://skillicons.dev/icons?i=python)
-![JavaScript](https://skillicons.dev/icons?i=javascript)
-
-### 🌐 Web Development
-
-![HTML5](https://skillicons.dev/icons?i=html)
-![CSS3](https://skillicons.dev/icons?i=css)
-
-*Working with JSON, REST APIs, Web Components, and Shadow DOM.*
-
-### 🗄️ Databases & Data Science
-
-![MySQL](https://skillicons.dev/icons?i=mysql)
-
-*Data analysis and manipulation using Python (NumPy, Pandas, Jupyter, and Google Colab).*
-
-### 🔧 Tools & Platforms
-
-![Git](https://skillicons.dev/icons?i=git)
-![GitHub](https://skillicons.dev/icons?i=github)
-![VS Code](https://skillicons.dev/icons?i=vscode)
-![IntelliJ IDEA](https://skillicons.dev/icons?i=idea)
-![PyCharm](https://skillicons.dev/icons?i=pycharm)
-![Arduino](https://skillicons.dev/icons?i=arduino)
-
----
-
-## 📚 What I'm Learning
-
-Currently, I am expanding my knowledge in:
-
-- 🐘 PHP
-- 🐳 Docker
-- 🔧 Jenkins
-- 🗄️ MySQL
-- 🎨 OpenGL
-- 📐 UML
-
----
-
-## 🚀 Projects
-
-Here are some of the projects I have worked on throughout my degree and personal studies:
-
-### ⚙️ [Taverna Sorte Backend](https://github.com/C14-Inatel-2026-2/taverna-sorte-backend)
-
-Backend for a medieval-themed game, providing a REST API for player features, inventory, shop, and minigames.
-
-**Technologies:** Java • Spring Boot • MySQL • REST API • Docker • Jenkins
-
----
-
-### 📚 [Library Management System](https://github.com/joaoaldet/library-management-system)
-
-A Java application integrated with MySQL for library management, featuring book, user, loan, and fine operations.
-
-**Technologies:** Java • MySQL • JDBC • Maven • SQL
-
----
-
-### 🎓 [Academic Dashboard](https://github.com/joaoaldet/academic-dashboard)
-
-A web-based academic dashboard built with native HTML, CSS, and JavaScript, using Web Components, Shadow DOM, and JSON data.
-
-**Technologies:** HTML5 • CSS3 • JavaScript • Web Components • Shadow DOM • JSON
-
----
-
-## 🔥 Contribution Streak
+## Technologies
 
 <div align="center">
 
-![GitHub Streak](https://streak-stats.demolab.com/?user=joaoaldet\&theme=tokyonight\&hide_border=true)
+**Languages**
+
+<img src="https://skillicons.dev/icons?i=java,cpp,python,javascript" />
+
+**Backend, Web & Databases**
+
+<img src="https://skillicons.dev/icons?i=spring,html,css,mysql" />
+
+**DevOps & Development Tools**
+
+<img src="https://skillicons.dev/icons?i=docker,jenkins,git,github,vscode,idea,pycharm" />
 
 </div>
 
+Additional experience: **JDBC, REST APIs, JSON, Web Components, Shadow DOM, NumPy, Pandas, Jupyter Notebook, and Google Colab.**
+
 ---
 
-## 🐍 My Contributions
+## Selected Projects
+
+### [Taverna Sorte — Backend](https://github.com/C14-Inatel-2026-2/taverna-sorte-backend)
+
+**Team project · Backend Development & DevOps**
+
+Backend for a medieval-themed game, developed as part of a Software Engineering project at Inatel. My role in the team covers backend development and DevOps.
+
+- REST API built with Java and Spring Boot.
+- Layered architecture and MySQL persistence with Spring Data JPA.
+- Automated tests with JUnit 5, Mockito, and MockMvc.
+- Docker containerization and Jenkins CI/CD pipeline.
+
+**Stack:** Java 21 · Spring Boot · Spring Data JPA · MySQL · JUnit 5 · Mockito · Docker · Jenkins · Maven
+
+### [Library Management System](https://github.com/joaoaldet/library-management-system)
+
+**Academic project · Java & Database Development**
+
+Java console application connected to MySQL, developed to practice relational database design and database programming.
+
+- CRUD operations across library entities.
+- Relational queries using JOINs.
+- Stored procedures, views, triggers, and database functions.
+- Database access through JDBC and prepared statements.
+
+**Stack:** Java · MySQL · JDBC · SQL · Maven
+
+### [Academic Dashboard](https://github.com/joaoaldet/academic-dashboard)
+
+**Personal project · Frontend Development**
+
+A web dashboard for organizing academic information, including class schedules, exams, attendance, and grades.
+
+- Dynamic interface built with native JavaScript.
+- Custom Web Components using Shadow DOM.
+- Asynchronous JSON loading and schedule filtering.
+
+**Stack:** HTML · CSS · JavaScript · Web Components · Shadow DOM · JSON
+
+[Live Demo](https://joaoaldet.github.io/academic-dashboard/)
+
+---
+
+## GitHub Activity
 
 <div align="center">
 
-![Snake animation](https://raw.githubusercontent.com/joaoaldet/joaoaldet/output/github-contribution-grid-snake-dark.svg)
+![GitHub Streak](https://streak-stats.demolab.com/?user=joaoaldet&theme=tokyonight&hide_border=true)
+
+![Contribution Snake](https://raw.githubusercontent.com/joaoaldet/joaoaldet/output/github-contribution-grid-snake-dark.svg)
+
+[![Activity Graph](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=joaoaldet&theme=tokyo-night)](https://github.com/ashutosh00710/github-readme-activity-graph)
 
 </div>
-
----
-
-## 📈 Activity
-
-<div align="center">
-
-[![João's Activity Graph](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=joaoaldet&theme=tokyo-night)](https://github.com/ashutosh00710/github-readme-activity-graph)
-
-</div>
-
----
-
-*Always looking to challenge convention and pursue greater convenience.*
