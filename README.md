@@ -54,8 +54,6 @@ Outside of technology, I enjoy **playing chess** and creating **pixel art for ga
 
 JDBC · REST APIs · JSON · Web Components · Shadow DOM · NumPy · Pandas · Jupyter Notebook · Google Colab
 
-</div>
-
 ---
 
 ## Projects
