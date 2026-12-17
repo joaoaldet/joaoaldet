@@ -14,13 +14,13 @@
 
 ## About Me
 
-I am a Software Engineering student at **Inatel**, interested in building software and understanding how systems are designed and developed.
+I'm a Software Engineering student at Inatel, interested in backend development, software architecture, and building reliable applications.
 
-My coursework and projects have given me practical experience with **Java, C++, Python, JavaScript, and SQL**, covering backend development, object-oriented programming, web technologies, relational databases, and data analysis.
+I've worked with Java, Spring Boot, C++, Python, JavaScript, and SQL through academic and personal projects. My experience includes developing REST APIs, implementing layered architectures, working with relational databases, and exploring automated testing and CI/CD practices.
 
-I enjoy turning concepts into working projects, exploring different areas of software engineering, and continuously improving through hands-on development.
+I enjoy turning concepts into functional software, learning new technologies, and understanding the engineering decisions behind well-designed systems.
 
-Outside of technology, I enjoy **playing chess** and creating **pixel art for games**.
+Outside technology, I enjoy playing chess and creating pixel art for games.
 
 ---
 
@@ -105,7 +105,7 @@ A web dashboard for organizing academic information, including class schedules, 
 
 <div align="center">
 
-![GitHub Streak](https://streak-stats.demolab.com/?user=joaoaldet\&theme=tokyonight\&hide_border=true)
+![GitHub Streak](https://streak-stats.demolab.com/?user=joaoaldet&theme=tokyonight&hide_border=true)
 
 </div>
 
