@@ -32,6 +32,7 @@ Outside technology, I enjoy playing chess and creating pixel art for games.
 <img src="https://skillicons.dev/icons?i=cpp" alt="C++" />
 <img src="https://skillicons.dev/icons?i=python" alt="Python" />
 <img src="https://skillicons.dev/icons?i=javascript" alt="JavaScript" />
+<img src="https://skillicons.dev/icons?i=php" alt="PHP" />
 </p>
 
 ### Backend, Web & Databases
